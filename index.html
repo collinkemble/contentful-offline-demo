@@ -99,6 +99,72 @@
   .badge.chg{background:var(--chg-bg);color:var(--chg-ink)}
   .more{color:var(--ink2);text-align:center}
   .more .i{width:18px;height:18px}
+
+  /* ---------- screens ---------- */
+  .screen[hidden]{display:none!important}
+
+  /* ---------- SCREEN 2: entry editor ---------- */
+  .card.col{flex-direction:column}
+  .ehead{height:60px;flex:none;display:flex;align-items:center;gap:10px;padding:0 24px 0 32px;border-bottom:1px solid var(--line)}
+  .ehead .back{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;color:var(--ink2);margin-right:8px}
+  .ehead .back:hover{background:#edf0f3}
+  .ehead .back .i{width:18px;height:18px}
+  .crumb{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:16px}
+  .crumb-sep{color:#c5ced6;font-size:16px;margin:0 2px}
+  .etitle{font-size:16px;font-weight:600;color:var(--ink)}
+  .refchip{display:flex;align-items:center;gap:3px;height:20px;padding:0 6px;border-radius:4px;background:#edf0f3;color:var(--ink2);font-size:13px}
+  .refchip .i{width:12px;height:12px}
+  .ehead .btn .zero{color:var(--blue);font-weight:500}
+  .ring{width:32px;height:32px;border-radius:50%;background:#d3dce0;display:grid;place-items:center;font-size:12px;font-weight:500;color:var(--ink2);box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--blue)}
+  .vsep{width:1px;height:24px;background:var(--line);margin:0 8px}
+  .ai-btn{width:32px;height:32px;border:1px solid var(--line2);border-radius:6px;display:grid;place-items:center;color:var(--blue)}
+  .ai-btn svg{width:16px;height:16px;fill:currentColor;stroke:none}
+  .ebody{flex:1;display:flex;min-height:0}
+  .editor{flex:1;overflow:auto;padding:0 40px 60px}
+  .ecol{max-width:900px;margin:0 auto}
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);height:46px;align-items:stretch}
+  .tab{padding:0 16px;font-size:14px;font-weight:500;color:var(--ink2);display:flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tab.active{color:var(--blue-d);border-bottom-color:var(--blue)}
+  .field{border-left:3px solid var(--line);padding:6px 0 6px 16px;margin-top:62px}
+  .field + .help{margin:10px 0 0 19px}
+  .flabel{font-size:14px;font-weight:500;margin-bottom:12px}
+  .flabel .req{color:var(--muted);font-weight:400}
+  .flabel .loc{color:var(--muted);font-weight:400;margin-left:6px;padding-left:8px;border-left:1px solid var(--line2)}
+  .input{display:flex;align-items:center;gap:10px;height:40px;border:1px solid var(--line2);border-radius:6px;padding:0 12px;font-size:14px;background:#fff}
+  .input .i{width:18px;height:18px;color:var(--ink2)}
+  .meta{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2);margin-top:10px}
+  .help{font-size:13.5px;color:var(--muted);line-height:1.45}
+  .dropzone{height:98px;border:1px dashed #aeb8c6;border-radius:6px;display:grid;place-items:center}
+  .dropzone .btn{font-weight:600}
+
+  .rpanel{width:340px;flex:none;border-left:1px solid var(--line);overflow:auto;padding:0 16px 40px}
+  .rpanel .tabs{margin:0 -16px;padding:0}
+  .rpanel .tab{padding:0 16px}
+  .rsec{font-size:12px;color:var(--muted);padding:26px 0 6px;border-bottom:1px solid var(--line);margin-bottom:16px}
+  .pv{display:flex;gap:8px}
+  .pv-group{flex:1;display:flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden;height:40px}
+  .pv-group .main-b{flex:1;font-weight:500;font-size:14px}
+  .pv-group .ext{width:40px;border-left:1px solid var(--line2);display:grid;place-items:center}
+  .sq{width:40px;height:40px;border:1px solid var(--line2);border-radius:6px;display:grid;place-items:center}
+  .pv .i{width:16px;height:16px}
+  .platform{display:flex;justify-content:space-between;margin-top:14px;font-size:14px;color:var(--ink2)}
+  .platform b{font-weight:600;color:var(--ink2)}
+  .platform a{color:var(--ink2);text-decoration:underline;cursor:pointer}
+  .wf-head{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;margin-bottom:14px}
+  .wf-head .i{width:14px;height:14px;color:var(--ink2)}
+  .wf-head .dots{margin-left:auto;color:var(--ink2)}
+  .steps{position:relative}
+  .steps:before{content:"";position:absolute;left:23px;top:20px;bottom:20px;border-left:1px dashed #aeb8c6}
+  .step{position:relative;display:flex;align-items:center;gap:10px;height:38px;border:1px solid var(--line2);border-radius:5px;padding:0 16px;margin-bottom:8px;font-size:14px;background:#fff}
+  .step.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+  .dot{width:12px;height:12px;border-radius:3px;flex:none}
+  .wf-actions{display:flex;gap:8px;margin-top:4px}
+  .wf-actions .btn{height:32px}
+  .status-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink2)}
+  .btn-green{width:100%;height:40px;margin-top:14px;border-radius:6px;background:#0a7f37;color:#fff;font-weight:500;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .btn-green:hover{background:#08692d}
+  .btn-green .i{width:14px;height:14px}
+  .saved{font-size:14px;color:var(--ink2);margin-top:16px}
 </style>
 </head>
 <body>
@@ -119,8 +185,8 @@
   <div class="avatar-me">AK</div>
 </header>
 
-<!-- ================= WORKBENCH ================= -->
-<div class="card">
+<!-- ================= SCREEN 1: ALL ENTRIES ================= -->
+<div class="card screen" data-screen="all-entries">
   <aside class="side">
     <div class="side-item active"><svg class="i"><use href="#list"/></svg>All entries</div>
     <div class="side-item"><svg class="i"><use href="#history"/></svg>Recent</div>
@@ -175,7 +241,7 @@
       </tr></thead>
       <tbody>
         <tr><td><span class="cb"></span></td><td class="name">Adventure Awaits</td><td><span class="ct">🖼️ Banner</span></td><td class="upd">Yesterday at 3:17 PM</td><td><span class="who"><span class="face b"></span>Nick Switzer</span></td><td><span class="badge chg">Changed</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
-        <tr><td><span class="cb"></span></td><td class="name">Northern Trail Outfitters home</td><td><span class="ct">📄 Unique Page</span></td><td class="upd">Yesterday at 1:02 PM</td><td><span class="who"><span class="face b"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+        <tr data-go="nto-home"><td><span class="cb"></span></td><td class="name">Northern Trail Outfitters home</td><td><span class="ct">📄 Unique Page</span></td><td class="upd">Yesterday at 1:02 PM</td><td><span class="who"><span class="face b"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
         <tr><td><span class="cb"></span></td><td class="name">Home</td><td><span class="ct">📄 Unique Page</span></td><td class="upd">Yesterday at 1:02 PM</td><td><span class="who"><span class="face b"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
         <tr><td><span class="cb"></span></td><td class="name">Contentful Jumpstart Settings</td><td><span class="ct">⚙️ Global Settings</span></td><td class="upd">15 Dec 2026</td><td><span class="who"><span class="face"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
         <tr><td><span class="cb"></span></td><td class="name">nto.builtOn</td><td><span class="ct">🧩 Microcopy</span></td><td class="upd">15 Dec 2026</td><td><span class="who"><span class="face"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
@@ -193,8 +259,102 @@
   </main>
 </div>
 
+<!-- ================= SCREEN 2: NORTHERN TRAIL OUTFITTERS HOME (entry editor) ================= -->
+<div class="card col screen" data-screen="nto-home" hidden>
+  <div class="ehead">
+    <button class="back" data-go="all-entries" aria-label="Back"><svg class="i"><use href="#arrowl"/></svg></button>
+    <span class="crumb"><span class="emoji">📄</span>Unique Page</span>
+    <span class="crumb-sep">/</span>
+    <span class="etitle">Northern Trail Outfitters home</span>
+    <span class="refchip"><svg class="i"><use href="#link"/></svg>0</span>
+    <div class="spacer"></div>
+    <button class="btn"><svg class="i"><use href="#cal"/></svg><span class="zero">0</span> Current <svg class="i chev"><use href="#chev"/></svg></button>
+    <div class="vsep"></div>
+    <div class="ring">AK</div>
+    <div class="vsep"></div>
+    <button class="ai-btn" aria-label="AI"><svg viewBox="0 0 24 24"><use href="#sparkle"/></svg></button>
+    <button class="icon-btn" aria-label="More"><svg class="i"><use href="#dots"/></svg></button>
+  </div>
+
+  <div class="ebody">
+    <div class="editor">
+      <div class="ecol">
+        <div class="tabs">
+          <button class="tab active">Editor</button><button class="tab">References</button><button class="tab">Taxonomy</button><button class="tab">Tags</button>
+        </div>
+
+        <div class="field">
+          <div class="flabel">Internal name</div>
+          <div class="input">Northern Trail Outfitters home</div>
+          <div class="meta"><span>30 characters</span><span>Maximum 256 characters</span></div>
+        </div>
+        <div class="help">Internal label that improves content search in Contentful.</div>
+
+        <div class="field">
+          <div class="flabel">Parent</div>
+          <div class="dropzone"><button class="btn"><svg class="i"><use href="#plus"/></svg>Add content <svg class="i chev"><use href="#chev"/></svg></button></div>
+        </div>
+        <div class="help">Specify the parent of this page. This selection provides path information for the URL and has implications with breadcrumb generation.</div>
+
+        <div class="field">
+          <div class="flabel">Title <span class="req">(required)</span><span class="loc">English (United States)</span></div>
+          <div class="input">Northern Trail Outfitters</div>
+          <div class="meta"><span>25 characters</span><span>Maximum 256 characters</span></div>
+        </div>
+        <div class="help">Specify page title.</div>
+
+        <div class="field">
+          <div class="flabel">Slug <span class="req">(required)</span></div>
+          <div class="input"><svg class="i"><use href="#link"/></svg>home</div>
+        </div>
+        <div class="help">Specify slug to complete the url path of this entry. URLs are generated from parent items or system specifications. Tip: This field is automatically generated from the title field.</div>
+      </div>
+    </div>
+
+    <aside class="rpanel">
+      <div class="tabs">
+        <button class="tab active">General</button><button class="tab">0 comments</button><button class="tab">AI</button><button class="tab">Info</button>
+      </div>
+
+      <div class="rsec">Preview</div>
+      <div class="pv">
+        <div class="pv-group"><button class="main-b">Open Live Preview</button><button class="ext" aria-label="Open in new tab"><svg class="i"><use href="#ext"/></svg></button></div>
+        <button class="sq" aria-label="Copy"><svg class="i"><use href="#copy"/></svg></button>
+      </div>
+      <div class="platform"><span><b>Platform:</b> Localhost</span><a>Change</a></div>
+
+      <div class="rsec">Workflows</div>
+      <div class="wf-head"><svg class="i"><use href="#wf"/></svg>Content Review <svg class="i dots"><use href="#dots"/></svg></div>
+      <div class="steps">
+        <div class="step on"><span class="dot" style="background:#f07f23"></span>In Progress</div>
+        <div class="step"><span class="dot" style="background:#ffd24d"></span>Needs Review</div>
+        <div class="step"><span class="dot" style="background:#4cae4f"></span>Translation</div>
+        <div class="step"><span class="dot" style="background:#0059c8"></span>Translation Review</div>
+        <div class="step"><span class="dot" style="background:#4cae4f"></span>Ready to Publish</div>
+      </div>
+      <div class="wf-actions">
+        <button class="btn primary">Next step</button><button class="btn">Complete</button><button class="btn">Cancel</button>
+      </div>
+
+      <div class="rsec">Status</div>
+      <div class="status-row"><span>Current</span><span class="badge pub">Published</span></div>
+      <button class="btn-green">Change status <svg class="i"><use href="#chev"/></svg></button>
+      <div class="saved">Last saved 21 hours ago</div>
+
+      <div class="rsec">Tasks</div>
+      <div class="saved" style="margin-top:0">No pending tasks</div>
+    </aside>
+  </div>
+</div>
+
 <!-- ================= ICON SPRITE (inline, works offline) ================= -->
 <svg width="0" height="0" style="position:absolute">
+  <symbol id="arrowl" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="sparkle" viewBox="0 0 24 24"><path d="M12 2c.6 4.6 2.4 7.4 8 8-5.6.6-7.4 3.4-8 10-.6-6.6-2.4-9.4-8-10 5.6-.6 7.4-3.4 8-8Z"/></symbol>
+  <symbol id="wf" viewBox="0 0 24 24"><path d="M7 4v13M4 14l3 3 3-3M17 20V7M14 10l3-3 3 3"/></symbol>
   <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="chevr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
   <symbol id="model" viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="18" rx="1.5"/><path d="M8 8h5M8 12h5M8 16h3M17 7h3v13a1 1 0 0 1-1 1h-2"/></symbol>
@@ -228,6 +388,22 @@ const RAW = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 document.querySelectorAll('.nav-item[data-i]').forEach(b => {
   b.insertAdjacentHTML('afterbegin', `<svg class="i"><use href="#${b.dataset.i}"/></svg>`);
 });
+
+// ---------- Screen routing (hash-based, so browser Back works) ----------
+function show(id) {
+  const screens = document.querySelectorAll('.screen');
+  if (![...screens].some(s => s.dataset.screen === id)) id = 'all-entries';
+  screens.forEach(s => s.hidden = s.dataset.screen !== id);
+  document.title = id === 'all-entries' ? 'All entries – Contentful' : 'Northern Trail Outfitters home – Contentful';
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go]');
+  if (!t) return;
+  const id = t.dataset.go;
+  location.hash = id === 'all-entries' ? '' : id;
+});
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
 
 // Download button: only shown inside the preview panel, never in the saved file
 if (window.self !== window.top) {

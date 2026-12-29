@@ -9,10 +9,12 @@ Double-click `index.html`. You don't need a server, internet connection or login
 | # | Page | Source screenshot |
 |---|------|-------------------|
 | 1 | Content > All entries | `reference/01-all-entries.png` |
+| 2 | Entry editor: Northern Trail Outfitters home (opens from row 2 on page 1; the back arrow returns) | `reference/02-nto-home-entry.png` |
 
 ## Status
 - [x] Page 1: All entries
 - [x] Logo + favicon (cropped from the source screenshot)
+- [x] Page 2: Northern Trail Outfitters home entry
 - [ ] More pages
 - [ ] Click path between pages and typed-in fields
 
