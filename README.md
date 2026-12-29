@@ -12,6 +12,7 @@ Double-click `index.html`. You don't need a server, internet connection or login
 | 2 | Entry editor: Northern Trail Outfitters home (opens from row 2 on page 1; the back arrow returns) | `reference/02-nto-home-entry.png` |
 | 3 | Live Preview (opens from "Open Live Preview" on page 2; X closes it). Outlined elements show a solid outline and a fading "Edit" tag on hover | `reference/03-live-preview.png`, `reference/03-live-preview-hover.png` |
 | 4 | Live Preview, "Adventure Awaits" banner sidebar (opens from the Edit tag on the hero headline; the back arrow returns to the entry fields) | `reference/04-hero-sidebar-1..3.png` |
+| 5 | Video > Add content menu > "Add existing content" opens the Add existing entry window (Esc, X or clicking outside closes it) | `reference/05-add-content-menu.png`, `reference/05-add-existing-entry.png` |
 
 ## Status
 - [x] Page 1: All entries
@@ -19,6 +20,8 @@ Double-click `index.html`. You don't need a server, internet connection or login
 - [x] Page 2: Northern Trail Outfitters home entry
 - [x] Page 3: Live Preview with hover-to-edit outlines
 - [x] Page 4: Hero banner sidebar
+- [x] Page 5: Add content menu + Add existing entry window
+- [ ] Selecting the Adventure Awaits video (next)
 - [ ] More pages
 - [ ] Click path between pages and typed-in fields
 

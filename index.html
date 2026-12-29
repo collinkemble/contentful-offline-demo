@@ -271,6 +271,42 @@
   .pres{display:flex;align-items:center;gap:10px;width:100%;height:72px;margin-top:40px;padding:0 24px 0 18px;border:1px solid var(--line2);border-radius:6px;font-size:16px;font-weight:600;color:var(--ink)}
   .pres .i{width:18px;height:18px}
   .pres .chev{color:var(--ink2)}
+
+  /* dropdown menu (Add content) */
+  .dd{position:relative}
+  .dd-menu{position:absolute;left:0;top:calc(100% + 6px);width:230px;z-index:10;background:#fff;border-radius:6px;padding:6px 6px 8px;
+           box-shadow:0 0 0 1px rgba(17,27,43,.08),0 6px 16px rgba(17,27,43,.16);text-align:left}
+  .dd-menu[hidden]{display:none}
+  .dd-primary{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:32px;border:1px solid var(--line2);border-radius:6px;font-size:14px;font-weight:500;background:#fff}
+  .dd-primary:hover{background:#f7f9fa}
+  .dd-primary .i{width:15px;height:15px}
+  .dd-label{font-size:12px;color:var(--muted);padding:14px 6px 6px;border-top:1px solid var(--line);margin-top:8px}
+  .dd-item{display:flex;align-items:center;gap:4px;width:100%;height:32px;padding:0 6px;border-radius:4px;font-size:14px}
+  .dd-item:hover{background:#f7f9fa}
+
+  /* modal: Add existing entry */
+  .modal-wrap{position:fixed;inset:0;z-index:30;background:rgba(17,27,43,.72);display:flex;justify-content:center;align-items:flex-start;padding:50px 20px;
+              opacity:0;transition:opacity .15s ease}
+  .modal-wrap.open{opacity:1}
+  .modal-wrap[hidden]{display:none}
+  .modal{width:800px;max-width:100%;height:100%;max-height:850px;background:#fff;border-radius:6px;display:flex;flex-direction:column;overflow:hidden;
+         box-shadow:0 12px 40px rgba(0,0,0,.25)}
+  .m-head{height:56px;flex:none;display:flex;align-items:center;padding:0 16px 0 24px;border-bottom:1px solid var(--line)}
+  .m-head h3{flex:1;margin:0;font-size:16.5px;font-weight:600}
+  .m-top{padding:16px 16px 12px;flex:none}
+  .m-top .lbl{font-size:14px;margin-bottom:8px}
+  .search.focus{box-shadow:0 0 0 3px #98cbff;border-color:var(--blue)}
+  .search .caret-in{caret-color:var(--ink)}
+  .m-top .sort{margin:24px 0 0}
+  .m-list{flex:1;overflow:auto;background:#f7f9fa;padding:8px 16px 24px}
+  .ecard{display:block;width:100%;text-align:left;background:#fff;border:1px solid #cfd9e0;border-radius:6px;margin-bottom:12px;cursor:pointer}
+  .ecard:hover{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+  .ecard .ec-head{display:flex;align-items:center;gap:4px;height:37px;padding:0 10px 0 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2)}
+  .ecard .ec-head .badge{margin-left:auto}
+  .badge.draft{background:#fde5c0;color:#a14f00}
+  .ecard .ec-body{padding:16px 16px 18px}
+  .ecard .ec-title{font-size:16.5px;font-weight:600;color:var(--ink)}
+  .ecard .ec-desc{font-size:14px;color:var(--ink);margin-top:14px}
   .nbadge{position:absolute;left:20px;bottom:20px;width:38px;height:38px;border-radius:50%;background:#1f1f1f;color:#fff;z-index:4;
           display:grid;place-items:center;font:500 17px -apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 </style>
@@ -569,7 +605,16 @@
 
         <div class="field">
           <div class="flabel">Video</div>
-          <div class="dropzone"><button class="btn"><svg class="i"><use href="#plus"/></svg>Add content <svg class="i chev"><use href="#chev"/></svg></button></div>
+          <div class="dropzone">
+            <div class="dd">
+              <button class="btn" data-dd-toggle><svg class="i"><use href="#plus"/></svg>Add content <svg class="i chev"><use href="#chev"/></svg></button>
+              <div class="dd-menu" hidden>
+                <button class="dd-primary" data-modal-open="add-existing"><svg class="i"><use href="#plus"/></svg>Add existing content</button>
+                <div class="dd-label">New content</div>
+                <button class="dd-item"><span class="emoji">🎬</span>Video</button>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="help">Playable clip shown behind the banner; its poster is used until it plays.</div>
       </div>
@@ -623,6 +668,37 @@
     </div>
     <div class="nbadge">N</div>
   </section>
+</div>
+
+<!-- ================= MODAL: ADD EXISTING ENTRY (Video) ================= -->
+<div class="modal-wrap" data-modal="add-existing" hidden>
+  <div class="modal" role="dialog" aria-label="Add existing entry">
+    <div class="m-head"><h3>Add existing entry</h3><button class="xbtn" data-modal-close aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div>
+    <div class="m-top">
+      <div class="lbl">Search for an entry:</div>
+      <div class="search focus">
+        <div class="seg">Content type</div>
+        <div class="seg-val"><span class="emoji">🎬</span>Video <svg class="i"><use href="#chev"/></svg></div>
+        <input class="caret-in" placeholder="Type to search for entries">
+        <button class="filter"><svg class="i"><use href="#filter"/></svg>Filter</button>
+      </div>
+      <button class="btn sort"><svg class="i"><use href="#sort"/></svg>Sort by <svg class="i chev"><use href="#chev"/></svg></button>
+    </div>
+    <div class="m-list">
+      <div class="ecard">
+        <div class="ec-head"><span class="emoji">🎬</span>Video<span class="badge draft">Draft</span></div>
+        <div class="ec-body"><div class="ec-title">Untitled</div></div>
+      </div>
+      <div class="ecard">
+        <div class="ec-head"><span class="emoji">🎬</span>Video<span class="badge pub">Published</span></div>
+        <div class="ec-body"><div class="ec-title">Outfitted for freedom</div><div class="ec-desc">Four campers video</div></div>
+      </div>
+      <div class="ecard" data-pick="adventure-awaits-video">
+        <div class="ec-head"><span class="emoji">🎬</span>Video<span class="badge pub">Published</span></div>
+        <div class="ec-body"><div class="ec-title">Adventure Awaits</div><div class="ec-desc">Adventure Awaits hero video</div></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ================= ICON SPRITE (inline, works offline) ================= -->
@@ -695,6 +771,26 @@ document.addEventListener('click', e => {
 });
 addEventListener('hashchange', () => show(location.hash.slice(1)));
 show(location.hash.slice(1));
+
+// ---------- Dropdowns + modals ----------
+document.addEventListener('click', e => {
+  const tog = e.target.closest('[data-dd-toggle]');
+  document.querySelectorAll('.dd-menu').forEach(m => { if (!tog || m !== tog.nextElementSibling) m.hidden = true; });
+  if (tog) { const m = tog.nextElementSibling; m.hidden = !m.hidden; return; }
+
+  const open = e.target.closest('[data-modal-open]');
+  if (open) {
+    const w = document.querySelector(`[data-modal="${open.dataset.modalOpen}"]`);
+    w.hidden = false; requestAnimationFrame(() => w.classList.add('open'));
+    const inp = w.querySelector('input'); if (inp) setTimeout(() => inp.focus(), 50);
+    return;
+  }
+  const wrap = e.target.closest('.modal-wrap');
+  if (e.target.closest('[data-modal-close]') || (wrap && e.target === wrap)) closeModals();
+});
+function closeModals() { document.querySelectorAll('.modal-wrap').forEach(w => { w.classList.remove('open'); w.hidden = true; }); }
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeModals(); document.querySelectorAll('.dd-menu').forEach(m => m.hidden = true); } });
+addEventListener('hashchange', closeModals);
 
 // ---------- Live Preview: hover-to-edit tag ----------
 (function () {
