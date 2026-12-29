@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All entries – Contentful</title>
+<style>
+  :root{
+    --ink:#111b2b; --ink2:#414d63; --muted:#67728a; --line:#e7ebee; --line2:#d3dce0;
+    --bg:#f7f9fa; --blue:#036fe3; --blue-d:#0059c8; --blue-l:#e8f5ff;
+    --green-bg:#cdf3c6; --green-ink:#006d23; --chg-bg:#cfe8ff; --chg-ink:#0059c8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:"Geist","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+       font-size:14px;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+  svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- top nav ---------- */
+  .nav{height:60px;display:flex;align-items:center;padding:0 16px 0 24px;gap:6px}
+  .logo{width:28px;height:28px;margin-right:22px}
+  .nav-item{display:flex;align-items:center;gap:6px;height:30px;padding:0 9px;border-radius:6px;border:1px solid transparent;font-size:14.5px;color:var(--ink)}
+  .nav-item:hover{background:#edf0f3}
+  .nav-item.active{color:var(--blue-d);border-color:var(--blue);background:var(--blue-l)}
+  .nav-item .chev{width:14px;height:14px;color:var(--muted)}
+  .spacer{flex:1}
+  .env{display:flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 14px;border-radius:5px;
+       background:#e9f8e7;border:1px solid #6fcf73;color:#0d4f1a;font-size:14.5px;font-weight:500;position:relative;margin-right:10px}
+  .env:before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:4px;background:#1fa64b;border-radius:5px 0 0 5px}
+  .env .i{width:15px;height:15px}
+  .icon-btn{width:32px;height:32px;display:grid;place-items:center;border-radius:6px;color:var(--ink)}
+  .icon-btn:hover{background:#edf0f3}
+  .icon-btn .i{width:18px;height:18px}
+  .avatar-me{position:relative;width:26px;height:26px;border-radius:50%;background:#d3dce0;border:2px solid #fff;box-shadow:0 0 0 1px var(--line2);
+             display:grid;place-items:center;font-size:10px;font-weight:600;color:var(--ink2);margin-left:6px}
+  .avatar-me:after{content:"";position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--blue);border:2px solid var(--bg)}
+
+  /* ---------- workbench card ---------- */
+  .card{position:absolute;top:60px;left:16px;right:16px;bottom:0;background:#fff;border-radius:10px 10px 0 0;
+        box-shadow:0 0 0 1px rgba(17,27,43,.04),0 1px 3px rgba(17,27,43,.06);display:flex;overflow:hidden}
+
+  /* sidebar */
+  .side{width:280px;flex:none;border-right:1px solid var(--line);padding:16px 0;overflow:auto}
+  .side-item{display:flex;align-items:center;gap:10px;height:32px;margin:0 16px;padding:0 10px;border-radius:5px;font-size:14px;color:var(--ink);cursor:pointer}
+  .side-item:hover{background:#f2f4f6}
+  .side-item.active{background:#edf0f3}
+  .side-item .i{width:17px;height:17px;color:var(--ink2)}
+  .side-item.sub{padding-left:34px}
+  .side-item.l2{padding-left:24px}
+  .side-item .count{margin-left:auto;color:var(--muted);font-size:13px}
+  .side-item .lock{width:12px;height:12px;margin-left:-4px;color:var(--ink2)}
+  .side hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+  .side-label{font-size:12px;color:var(--muted);margin:16px 26px 8px}
+  .emoji{font-size:13px;width:17px;text-align:center;line-height:1}
+
+  /* main */
+  .main{flex:1;min-width:0;overflow:auto;padding:22px 24px 40px}
+  .head{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+  .head h1{font-size:24px;font-weight:600;letter-spacing:-.01em;margin:0;flex:1}
+  .btn{display:flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:6px;border:1px solid var(--line2);background:#fff;font-size:14px;font-weight:500;color:var(--ink);box-shadow:0 1px 1px rgba(17,27,43,.04)}
+  .btn:hover{background:#f7f9fa}
+  .btn .chev{width:14px;height:14px}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-d)}
+
+  .search{display:flex;align-items:center;height:40px;border:1px solid var(--line2);border-radius:6px;padding:3px;gap:0}
+  .seg{display:flex;align-items:center;height:100%;padding:0 12px;background:#edf0f3;border-radius:4px 0 0 4px;font-weight:500;font-size:14px;color:var(--ink2)}
+  .seg-val{display:flex;align-items:center;gap:6px;height:100%;padding:0 10px;background:var(--blue);color:#fff;border-radius:0 4px 4px 0;font-size:14px}
+  .seg-val .i{width:14px;height:14px}
+  .search input{flex:1;border:0;outline:0;font:inherit;font-size:14px;padding:0 16px;color:var(--ink);background:transparent}
+  .search input::placeholder{color:var(--muted)}
+  .filter{display:flex;align-items:center;gap:6px;color:var(--blue-d);font-weight:500;padding:0 8px;font-size:13.5px}
+  .filter .i{width:16px;height:16px}
+
+  .chips{display:flex;gap:6px;margin:10px 0 16px;flex-wrap:wrap}
+  .chip{display:flex;align-items:center;gap:5px;height:24px;padding:0 9px;border:1px dashed var(--line2);border-radius:12px;font-size:12.5px;color:var(--ink2)}
+  .chip:hover{border-color:var(--muted)}
+  .chip .i{width:12px;height:12px}
+
+  .sort{margin-bottom:8px}
+
+  table{width:100%;border-collapse:collapse;table-layout:fixed}
+  th{font-weight:500;font-size:12.5px;color:var(--ink2);text-align:left;height:40px;border-bottom:1px solid var(--line);padding:0 8px}
+  td{height:46px;border-bottom:1px solid var(--line);padding:0 8px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:#f7f9fa}
+  td.name{font-weight:500}
+  .cb{width:16px;height:16px;border:1.5px solid #aeb8c6;border-radius:3px;display:block;margin-left:4px}
+  .ct{display:flex;align-items:center;gap:6px;color:var(--ink2)}
+  td.upd{color:var(--ink2)}
+  .who{display:flex;align-items:center;gap:8px;color:var(--ink2)}
+  .face{width:20px;height:20px;border-radius:50%;background:linear-gradient(160deg,#c9b8a3,#7d6b5a);box-shadow:0 0 0 1px var(--line2);flex:none;position:relative;overflow:hidden}
+  .face:after{content:"";position:absolute;left:5px;top:3px;width:10px;height:10px;border-radius:50%;background:#f2dcc6}
+  .face.b{background:linear-gradient(160deg,#4c6fa8,#22324f)}
+  .badge{display:inline-block;padding:3px 7px;border-radius:4px;font-size:12.5px;font-weight:500;line-height:1.2}
+  .badge.pub{background:var(--green-bg);color:var(--green-ink)}
+  .badge.chg{background:var(--chg-bg);color:var(--chg-ink)}
+  .more{color:var(--ink2);text-align:center}
+  .more .i{width:18px;height:18px}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP NAV ================= -->
+<header class="nav">
+  <!-- Logo slot: replace with <img class="logo" src="data:image/svg+xml;base64,..." alt="Contentful"> using the official logo file -->
+  <span class="logo" aria-hidden="true"></span>
+  <button class="nav-item" data-i="model">Content model</button>
+  <button class="nav-item active" data-i="pen">Content</button>
+  <button class="nav-item" data-i="image">Media</button>
+  <button class="nav-item" data-i="zap">AI &amp; Automations</button>
+  <button class="nav-item" data-i="puzzle">Apps <svg class="i chev"><use href="#chev"/></svg></button>
+  <div class="spacer"></div>
+  <div class="env">Northern Trail Outfitters (NRF) <svg class="i"><use href="#chevr"/></svg> master <svg class="i"><use href="#rocket"/></svg></div>
+  <button class="icon-btn" aria-label="Search"><svg class="i"><use href="#search"/></svg></button>
+  <button class="icon-btn" aria-label="Help"><svg class="i"><use href="#help"/></svg></button>
+  <button class="icon-btn" aria-label="Settings"><svg class="i"><use href="#gear"/></svg></button>
+  <div class="avatar-me">AK</div>
+</header>
+
+<!-- ================= WORKBENCH ================= -->
+<div class="card">
+  <aside class="side">
+    <div class="side-item active"><svg class="i"><use href="#list"/></svg>All entries</div>
+    <div class="side-item"><svg class="i"><use href="#history"/></svg>Recent</div>
+    <div class="side-item"><svg class="i"><use href="#clock"/></svg>Scheduled</div>
+    <hr>
+    <div class="side-label">Private views</div>
+    <div class="side-item l2"><svg class="i"><use href="#bookmark"/></svg>Created by me <svg class="i lock"><use href="#lock"/></svg></div>
+    <div class="side-item l2"><svg class="i"><use href="#bookmark"/></svg>Updated by me <svg class="i lock"><use href="#lock"/></svg></div>
+    <hr>
+    <div class="side-label">Views</div>
+    <div class="side-item l2"><svg class="i"><use href="#bookmark"/></svg>All</div>
+    <div class="side-item l2"><svg class="i"><use href="#folder"/></svg>Status <span class="count">4</span></div>
+    <div class="side-item sub"><svg class="i"><use href="#bookmark"/></svg>Published</div>
+    <div class="side-item sub"><svg class="i"><use href="#bookmark"/></svg>Changed</div>
+    <div class="side-item sub"><svg class="i"><use href="#bookmark"/></svg>Draft</div>
+    <div class="side-item sub"><svg class="i"><use href="#bookmark"/></svg>Archived</div>
+    <div class="side-item l2"><svg class="i"><use href="#folder"/></svg>Content Type <span class="count">2</span></div>
+    <div class="side-item sub"><span class="emoji">📄</span>Unique Page</div>
+    <div class="side-item sub"><span class="emoji">🖼️</span>Banner</div>
+  </aside>
+
+  <main class="main">
+    <div class="head">
+      <h1>All entries</h1>
+      <button class="btn"><svg class="i"><use href="#cal"/></svg>Current <svg class="i chev"><use href="#chev"/></svg></button>
+      <button class="btn"><svg class="i"><use href="#bookmark"/></svg>View <svg class="i chev"><use href="#chev"/></svg></button>
+      <button class="btn primary"><svg class="i"><use href="#plus"/></svg>Add entry <svg class="i chev"><use href="#chev"/></svg></button>
+    </div>
+
+    <div class="search">
+      <div class="seg">Content type</div>
+      <div class="seg-val">Any <svg class="i"><use href="#chev"/></svg></div>
+      <input placeholder="Type to search for entries">
+      <button class="filter"><svg class="i"><use href="#filter"/></svg>Filter</button>
+    </div>
+
+    <div class="chips">
+      <button class="chip"><svg class="i"><use href="#plus"/></svg>Created by me</button>
+      <button class="chip"><svg class="i"><use href="#plus"/></svg>Tags is one of</button>
+      <button class="chip"><svg class="i"><use href="#plus"/></svg>Taxonomy</button>
+      <button class="chip"><svg class="i"><use href="#plus"/></svg>Status is</button>
+      <button class="chip"><svg class="i"><use href="#plus"/></svg>Locale</button>
+    </div>
+
+    <button class="btn sort"><svg class="i"><use href="#sort"/></svg>Sort by <svg class="i chev"><use href="#chev"/></svg></button>
+
+    <table>
+      <colgroup><col style="width:44px"><col style="width:25%"><col style="width:16.5%"><col style="width:16.5%"><col style="width:16.5%"><col><col style="width:56px"></colgroup>
+      <thead><tr>
+        <th><span class="cb"></span></th><th>Name</th><th>Content Type</th><th>Updated</th><th>Last updated by</th><th>Status</th>
+        <th class="more"><svg class="i"><use href="#cols"/></svg></th>
+      </tr></thead>
+      <tbody>
+        <tr><td><span class="cb"></span></td><td class="name">Adventure Awaits</td><td><span class="ct">🖼️ Banner</span></td><td class="upd">Yesterday at 3:17 PM</td><td><span class="who"><span class="face b"></span>Nick Switzer</span></td><td><span class="badge chg">Changed</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+        <tr><td><span class="cb"></span></td><td class="name">Northern Trail Outfitters home</td><td><span class="ct">📄 Unique Page</span></td><td class="upd">Yesterday at 1:02 PM</td><td><span class="who"><span class="face b"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+        <tr><td><span class="cb"></span></td><td class="name">Home</td><td><span class="ct">📄 Unique Page</span></td><td class="upd">Yesterday at 1:02 PM</td><td><span class="who"><span class="face b"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+        <tr><td><span class="cb"></span></td><td class="name">Contentful Jumpstart Settings</td><td><span class="ct">⚙️ Global Settings</span></td><td class="upd">15 Dec 2026</td><td><span class="who"><span class="face"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+        <tr><td><span class="cb"></span></td><td class="name">nto.builtOn</td><td><span class="ct">🧩 Microcopy</span></td><td class="upd">15 Dec 2026</td><td><span class="who"><span class="face"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+        <tr><td><span class="cb"></span></td><td class="name">nto.emailPlaceholder</td><td><span class="ct">🧩 Microcopy</span></td><td class="upd">15 Dec 2026</td><td><span class="who"><span class="face"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+        <tr><td><span class="cb"></span></td><td class="name">nto.newsletter</td><td><span class="ct">🧩 Microcopy</span></td><td class="upd">15 Dec 2026</td><td><span class="who"><span class="face"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+        <tr><td><span class="cb"></span></td><td class="name">nto.search</td><td><span class="ct">🧩 Microcopy</span></td><td class="upd">15 Dec 2026</td><td><span class="who"><span class="face"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+        <tr><td><span class="cb"></span></td><td class="name">nto.signIn</td><td><span class="ct">🧩 Microcopy</span></td><td class="upd">15 Dec 2026</td><td><span class="who"><span class="face"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+        <tr><td><span class="cb"></span></td><td class="name">Infinite Adventure</td><td><span class="ct">🗄️ Collection</span></td><td class="upd">15 Dec 2026</td><td><span class="who"><span class="face"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+        <tr><td><span class="cb"></span></td><td class="name">View More ambassadors</td><td><span class="ct">🔗 Link</span></td><td class="upd">15 Dec 2026</td><td><span class="who"><span class="face"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+        <tr><td><span class="cb"></span></td><td class="name">Lucas Chen</td><td><span class="ct">👤 Person</span></td><td class="upd">15 Dec 2026</td><td><span class="who"><span class="face"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+        <tr><td><span class="cb"></span></td><td class="name">Maya Ridge</td><td><span class="ct">👤 Person</span></td><td class="upd">15 Dec 2026</td><td><span class="who"><span class="face"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+        <tr><td><span class="cb"></span></td><td class="name">Omar Flint</td><td><span class="ct">👤 Person</span></td><td class="upd">15 Dec 2026</td><td><span class="who"><span class="face"></span>Nick Switzer</span></td><td><span class="badge pub">Published</span></td><td class="more"><svg class="i"><use href="#dots"/></svg></td></tr>
+      </tbody>
+    </table>
+  </main>
+</div>
+
+<!-- ================= ICON SPRITE (inline, works offline) ================= -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="chevr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="model" viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="18" rx="1.5"/><path d="M8 8h5M8 12h5M8 16h3M17 7h3v13a1 1 0 0 1-1 1h-2"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M15.5 4.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/><path d="M13.5 6.5l3 3"/></symbol>
+  <symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></symbol>
+  <symbol id="puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 1 1 4 0v2h4v4h-1a2 2 0 1 0 0 4h1v4h-4v-1a2 2 0 1 0-4 0v1H6v-4h1a2 2 0 1 0 0-4H6V6h4Z"/></symbol>
+  <symbol id="rocket" viewBox="0 0 24 24"><path d="M14 4c3-1.5 6-1 6-1s.5 3-1 6l-6 6-4-4Z"/><path d="M9 11H5l3-3h4M13 15v4l3-3v-4M7 17c-1 1-1.5 3-1.5 3s2-.5 3-1.5"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v2H3Z"/><path d="M3 10h18l-1.5 9H4.5Z"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></symbol>
+  <symbol id="sort" viewBox="0 0 24 24"><path d="M3 7h11M3 12h8M3 17h5M18 20V4M15 7l3-3 3 3"/></symbol>
+  <symbol id="cols" viewBox="0 0 24 24"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="4" width="4" height="16" rx="1"/><path d="M18 9v6M15 12h6"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/></symbol>
+</svg>
+
+<script>
+// Capture a clean copy of this file before anything is added at runtime (used by the preview download button).
+const RAW = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+// Nav icons
+document.querySelectorAll('.nav-item[data-i]').forEach(b => {
+  b.insertAdjacentHTML('afterbegin', `<svg class="i"><use href="#${b.dataset.i}"/></svg>`);
+});
+
+// Download button: only shown inside the preview panel, never in the saved file
+if (window.self !== window.top) {
+  const b = document.createElement('button');
+  b.textContent = 'Download demo file';
+  b.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:10;padding:10px 16px;border-radius:8px;background:#0176D3;color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.2)';
+  b.onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([RAW], {type: 'text/html'}));
+    a.download = 'contentful-demo.html'; document.body.appendChild(a); a.click(); a.remove();
+  };
+  document.body.appendChild(b);
+}
+</script>
+</body>
+</html>
