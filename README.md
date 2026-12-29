@@ -24,6 +24,8 @@ Double-click `index.html`. You don't need a server, internet connection or login
 - [x] Selecting the Adventure Awaits video: fills the Video field and fades the banner photo into the hero video (streamed from its hosted link)
 - [x] Language menu: French (France) translates the preview site and sidebar labels
 - [x] AI star on Heading > Translate: animated "Translating..." then "L'aventure vous attend" with the How did AI do? bar (undo reverts)
+- [x] Back to English restores the English heading (French translation is kept)
+- [x] Mobile preview: the preview animates down to a 375px phone frame and the site switches to its mobile layout (Desktop button animates back)
 - [ ] More pages
 - [ ] Click path between pages and typed-in fields
 
