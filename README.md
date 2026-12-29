@@ -21,9 +21,12 @@ Double-click `index.html`. You don't need a server, internet connection or login
 - [x] Page 3: Live Preview with hover-to-edit outlines
 - [x] Page 4: Hero banner sidebar
 - [x] Page 5: Add content menu + Add existing entry window
-- [ ] Selecting the Adventure Awaits video (next)
+- [x] Selecting the Adventure Awaits video: fills the Video field and fades the banner photo into the hero video (streamed from its hosted link)
 - [ ] More pages
 - [ ] Click path between pages and typed-in fields
 
 ## Hosting (Heroku)
 The repo includes a tiny Node server with no dependencies (`server.js`, `package.json`, `Procfile`), so Heroku detects it as a Node.js app and serves `index.html` at the app's root URL. The page itself still works offline when you double-click `index.html`.
+
+## Local build
+The hosted version streams the hero video from its link. A fully offline local copy (video built into the file) will be produced at the end.
