@@ -20,7 +20,7 @@
 
   /* ---------- top nav ---------- */
   .nav{height:60px;display:flex;align-items:center;padding:0 16px 0 24px;gap:6px}
-  .logo{width:28px;height:28px;margin-right:22px}
+  .logo{width:28px;height:28px;margin-right:22px;cursor:pointer}
   .nav-item{display:flex;align-items:center;gap:6px;height:30px;padding:0 9px;border-radius:6px;border:1px solid transparent;font-size:14.5px;color:var(--ink)}
   .nav-item:hover{background:#edf0f3}
   .nav-item.active{color:var(--blue-d);border-color:var(--blue);background:var(--blue-l)}
@@ -1113,6 +1113,9 @@ addEventListener('hashchange', closeModals);
       case 14: await press(q('.xbtn[data-go="nto-home"]')); if (!alive()) return; device(false); go('nto-home'); break;
     }
   }
+
+  // logo: back to the first step
+  document.addEventListener('click', e => { if (e.target.closest('img.logo')) { run++; setState(0); } });
 
   let mx = null, my0 = null;
   document.addEventListener('mousemove', e => {
