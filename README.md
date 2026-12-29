@@ -53,5 +53,5 @@ Use → to advance through the demo in order and ← to step back. You can mix c
 ## Hosting (Heroku)
 The repo includes a tiny Node server with no dependencies (`server.js`, `package.json`, `Procfile`), so Heroku detects it as a Node.js app and serves `index.html` at the app's root URL. The page itself still works offline when you double-click `index.html`.
 
-## Local build
-The hosted version streams the hero video from its link. A fully offline local copy (video built into the file) will be produced at the end.
+## Offline version
+`offline/contentful-demo-offline.html` is the same demo with the hero video built into the file (about 4 MB). Double-click it to run it with no internet connection.
