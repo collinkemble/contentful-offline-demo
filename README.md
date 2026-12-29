@@ -8,6 +8,7 @@ Double-click `index.html`. You don't need a server, internet connection or login
 ## Pages
 | # | Page | Source screenshot |
 |---|------|-------------------|
+| 0 | Full-screen site preview: the whole NTO homepage (hero, New Season products, Power Every Pedal, Small Gear Big Imact, Outfitted for freedom, Infinite Adventure ambassadors, footer) with a sticky header | `reference/00-site-preview-1..7.png` |
 | 1 | Content > All entries | `reference/01-all-entries.png` |
 | 2 | Entry editor: Northern Trail Outfitters home (opens from row 2 on page 1; the back arrow returns) | `reference/02-nto-home-entry.png` |
 | 3 | Live Preview (opens from "Open Live Preview" on page 2; X closes it). Outlined elements show a solid outline and a fading "Edit" tag on hover | `reference/03-live-preview.png`, `reference/03-live-preview-hover.png` |
@@ -32,21 +33,22 @@ Double-click `index.html`. You don't need a server, internet connection or login
 ## Presenting with the keyboard
 Use → to advance through the demo in order and ← to step back. You can mix clicks and arrow keys.
 
-1. All entries
-2. Northern Trail Outfitters home (entry)
-3. Live Preview
-4. Edit tag on "Adventure Awaits"
-5. Hero banner sidebar
-6. Video > Add content menu
-7. Add existing entry window
-8. Adventure Awaits video added (banner plays the video)
-9. Language menu open
-10. French (France)
-11. AI star menu on Heading
-12. Translate ("Translating..." then "L'aventure vous attend")
-13. Back to English
-14. Mobile preview
-15. X closes Live Preview and returns to the entry
+1. Site preview, full screen (the starting page: no editor panel, no inspector outlines; scroll it with the mouse or trackpad)
+2. Desktop icon: the editor panel slides in and you're in Live Preview
+3. Edit tag on "Adventure Awaits"
+4. Hero banner sidebar
+5. Video > Add content menu
+6. Add existing entry window
+7. Adventure Awaits video added (banner plays the video)
+8. Language menu open
+9. French (France)
+10. AI star menu on Heading
+11. Translate ("Translating..." then "L'aventure vous attend")
+12. Back to English
+13. Mobile preview
+14. X closes Live Preview and returns to the entry
+
+The third toolbar button (Responsive) in Live Preview goes back to the full-screen site preview.
 
 → on the last step resets everything and starts over.
 
