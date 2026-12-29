@@ -10,11 +10,13 @@ Double-click `index.html`. You don't need a server, internet connection or login
 |---|------|-------------------|
 | 1 | Content > All entries | `reference/01-all-entries.png` |
 | 2 | Entry editor: Northern Trail Outfitters home (opens from row 2 on page 1; the back arrow returns) | `reference/02-nto-home-entry.png` |
+| 3 | Live Preview (opens from "Open Live Preview" on page 2; X closes it). Outlined elements show a solid outline and a fading "Edit" tag on hover | `reference/03-live-preview.png`, `reference/03-live-preview-hover.png` |
 
 ## Status
 - [x] Page 1: All entries
 - [x] Logo + favicon (cropped from the source screenshot)
 - [x] Page 2: Northern Trail Outfitters home entry
+- [x] Page 3: Live Preview with hover-to-edit outlines
 - [ ] More pages
 - [ ] Click path between pages and typed-in fields
 
