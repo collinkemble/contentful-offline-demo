@@ -12,7 +12,7 @@ Double-click `index.html`. You don't need a server, internet connection or login
 
 ## Status
 - [x] Page 1: All entries
-- [ ] Official logo (drop the logo file in and embed it in the top-left logo slot)
+- [x] Logo + favicon (cropped from the source screenshot)
 - [ ] More pages
 - [ ] Click path between pages and typed-in fields
 
