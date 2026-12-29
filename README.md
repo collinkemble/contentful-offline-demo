@@ -22,6 +22,8 @@ Double-click `index.html`. You don't need a server, internet connection or login
 - [x] Page 4: Hero banner sidebar
 - [x] Page 5: Add content menu + Add existing entry window
 - [x] Selecting the Adventure Awaits video: fills the Video field and fades the banner photo into the hero video (streamed from its hosted link)
+- [x] Language menu: French (France) translates the preview site and sidebar labels
+- [x] AI star on Heading > Translate: animated "Translating..." then "L'aventure vous attend" with the How did AI do? bar (undo reverts)
 - [ ] More pages
 - [ ] Click path between pages and typed-in fields
 
