@@ -343,7 +343,7 @@
   .dd-label{font-size:12px;color:var(--muted);padding:14px 6px 6px;border-top:1px solid var(--line);margin-top:8px}
   .dd-item{display:flex;align-items:center;gap:4px;width:100%;height:32px;padding:0 6px;border-radius:4px;font-size:14px}
   .dd-item:hover{background:#f7f9fa}
-  .lang-menu{width:172px;padding:4px;top:calc(100% + 8px)}
+  .lang-menu{width:auto;min-width:100%;padding:4px;top:calc(100% + 8px);white-space:nowrap}
   .lang-menu .dd-item{height:32px;padding:0 10px;font-size:14px;color:var(--ink)}
   .lang-menu .dd-item.sel{background:#edf0f3}
   .util .mid{max-width:calc(var(--u)*340);line-height:1.3}
@@ -968,11 +968,92 @@ addEventListener('hashchange', closeModals);
     if (el) showFor(el); else if (cur) hideSoon();
   });
   tag.addEventListener('mouseleave', hideSoon);
+  window.showEditFor = showFor;
+  window.hideEditTag = () => { clearTimeout(hideT); tag.classList.remove('show'); if (cur) cur.classList.remove('hot'); cur = null; };
   document.addEventListener('scroll', () => { if (cur) place(cur); }, true);
   addEventListener('hashchange', () => { tag.classList.remove('show'); if (cur) cur.classList.remove('hot'); cur = null; });
   tag.addEventListener('click', () => {
     const go = cur && cur.dataset.editGo;
     if (go) location.hash = go;                     // wired per element, e.g. the hero headline
+  });
+})();
+
+
+// ---------- Keyboard walkthrough: ← / → step through the demo in order ----------
+(function () {
+  const LAST = 14;
+  const q = s => document.querySelector(s);
+  const fields = () => q('.panel-hero .lp-fields');
+  function go(id) { history.replaceState(null, '', id === 'all-entries' ? location.pathname + location.search : '#' + id); show(id); }
+  function videoOn(on, fade) {
+    const v = q('.hero-vid'), card = q('.vid-card');
+    card.hidden = !on; card.nextElementSibling.hidden = on;
+    if (on) { const p = v.play(); if (p && p.catch) p.catch(() => {}); if (fade) setTimeout(() => v.classList.add('on'), 150); else v.classList.add('on'); }
+    else { v.classList.remove('on'); v.pause(); v.currentTime = 0; }
+  }
+  function device(m) {
+    document.querySelectorAll('[data-device]').forEach(x => x.classList.toggle('on', x.dataset.device === (m ? 'mobile' : 'desktop')));
+    q('.lp-right').classList.toggle('mobile', m);
+  }
+  function menus() { document.querySelectorAll('.dd-menu').forEach(m => m.hidden = true); closeModals(); if (window.hideEditTag) hideEditTag(); }
+
+  // which step is on screen right now (so clicks and arrow keys can be mixed)
+  function current() {
+    const id = location.hash.slice(1) || 'all-entries';
+    const added = !q('.vid-card').hidden, tr = !!window.headTranslated;
+    if (id === 'all-entries') return 0;
+    if (id === 'nto-home') return (added || tr) ? 14 : 1;
+    if (id === 'live-preview') return q('#editTag.show') ? 3 : 2;
+    if (q('.lp-right').classList.contains('mobile')) return 13;
+    if (!q('.ai-menu').hidden) return 10;
+    if (tr || q('.translating')) return LOCALE === 'en' ? 12 : 11;
+    if (!q('.lang-menu').hidden) return 8;
+    if (LOCALE === 'fr') return 9;
+    if (added) return 7;
+    if (!q('[data-modal="add-existing"]').hidden) return 6;
+    if (!q('.dd-menu:not(.lang-menu):not(.ai-menu)').hidden) return 5;
+    return 4;
+  }
+
+  function apply(n, forward) {
+    menus();
+    // base state for step n
+    const scr = n === 0 ? 'all-entries' : (n === 1 || n === 14) ? 'nto-home' : n <= 3 ? 'live-preview' : 'live-preview-hero';
+    if (n === 0) { videoOn(false); window.headTranslated = false; }
+    if (n < 7) videoOn(false);
+    if (n >= 7 && q('.vid-card').hidden) videoOn(true, forward && n === 7);
+    if (n < 11) window.headTranslated = false;
+    setLocale(n >= 9 && n < 12 ? 'fr' : 'en');
+    device(n === 13);
+    go(scr);
+    // the step's own moment
+    if (n === 3) setTimeout(() => showEditFor(q('.hero h1')), 50);
+    if (n === 4) fields().scrollTop = 0;
+    if (n === 5 || n === 6) { fields().scrollTop = 99999; q('.dd-menu:not(.lang-menu):not(.ai-menu)').hidden = n !== 5; }
+    if (n === 6) { const w = q('[data-modal="add-existing"]'); w.hidden = false; requestAnimationFrame(() => w.classList.add('open')); }
+    if (n === 7) fields().scrollTop = 99999;
+    if (n === 8) q('.lang-menu').hidden = false;
+    if (n === 10) { fields().scrollTop = 0; q('.ai-menu').hidden = false; }
+    if (n === 11) {
+      fields().scrollTop = 0;
+      if (forward && !window.headTranslated) {
+        const inp = q('.head-input');
+        inp.closest('.field').classList.add('ai-active');
+        inp.innerHTML = '<span class="translating">Translating...</span>';
+        setTimeout(() => setHeading(true), 2600);
+      } else setHeading(true);
+    }
+    if (n >= 12) window.headTranslated = true;
+    if (typeof renderHeading === 'function' && !(n === 11 && forward)) renderHeading();
+  }
+
+  addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    if (e.target.closest && e.target.closest('input, textarea, [contenteditable]')) return;
+    e.preventDefault();
+    const n = current();
+    if (e.key === 'ArrowRight') apply(n >= LAST ? 0 : n + 1, n < LAST);
+    else if (n > 0) apply(n - 1, false);
   });
 })();
 

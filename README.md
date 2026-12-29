@@ -29,6 +29,27 @@ Double-click `index.html`. You don't need a server, internet connection or login
 - [ ] More pages
 - [ ] Click path between pages and typed-in fields
 
+## Presenting with the keyboard
+Use → to advance through the demo in order and ← to step back. You can mix clicks and arrow keys.
+
+1. All entries
+2. Northern Trail Outfitters home (entry)
+3. Live Preview
+4. Edit tag on "Adventure Awaits"
+5. Hero banner sidebar
+6. Video > Add content menu
+7. Add existing entry window
+8. Adventure Awaits video added (banner plays the video)
+9. Language menu open
+10. French (France)
+11. AI star menu on Heading
+12. Translate ("Translating..." then "L'aventure vous attend")
+13. Back to English
+14. Mobile preview
+15. X closes Live Preview and returns to the entry
+
+→ on the last step resets everything and starts over.
+
 ## Hosting (Heroku)
 The repo includes a tiny Node server with no dependencies (`server.js`, `package.json`, `Procfile`), so Heroku detects it as a Node.js app and serves `index.html` at the app's root URL. The page itself still works offline when you double-click `index.html`.
 
