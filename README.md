@@ -24,7 +24,7 @@ Double-click `index.html`. You don't need a server, internet connection or login
 - [x] Page 5: Add content menu + Add existing entry window
 - [x] Selecting the Adventure Awaits video: fills the Video field and fades the banner photo into the hero video (streamed from its hosted link)
 - [x] Language menu: French (France) translates the preview site and sidebar labels
-- [x] AI star on Heading > Translate: animated "Translating..." then "L'aventure vous attend" with the How did AI do? bar (undo reverts)
+- [x] AI star on Heading > Translate: animated "Translating..." then "Découvrez la Corvara" with the How did AI do? bar (undo reverts)
 - [x] Back to English restores the English heading (French translation is kept)
 - [x] Mobile preview: the preview animates down to a 375px phone frame and the site switches to its mobile layout (Desktop button animates back)
 - [ ] More pages
@@ -35,15 +35,15 @@ Use → to advance through the demo in order and ← to step back. You can mix c
 
 1. Site preview, full screen (the starting page: no editor panel, no inspector outlines; scroll it with the mouse or trackpad)
 2. Desktop icon: the editor panel slides in and you're in Live Preview
-3. Edit tag on "Adventure Awaits"
+3. Edit tag on "Meet the Corvara"
 4. Hero banner sidebar
 5. Video > Add content menu
 6. Add existing entry window
-7. Adventure Awaits video added (banner plays the video)
+7. Corvara Launch video added (banner plays the video)
 8. Language menu open
 9. French (France)
 10. AI star menu on Heading
-11. Translate ("Translating..." then "L'aventure vous attend")
+11. Translate ("Translating..." then "Découvrez la Corvara")
 12. Back to English
 13. "..." menu next to Publish
 14. Preview platforms (Web Preview, Mobile Preview, App Preview, Email Preview, Point of Sale Preview)
@@ -66,4 +66,4 @@ The third toolbar button (Responsive) in Live Preview goes back to the full-scre
 The repo includes a tiny Node server with no dependencies (`server.js`, `package.json`, `Procfile`), so Heroku detects it as a Node.js app and serves `index.html` at the app's root URL. The page itself still works offline when you double-click `index.html`.
 
 ## Offline version
-`offline/contentful-demo-offline.html` is the same demo with both videos (hero and Outfitted for freedom) built into the file (about 6 MB). Double-click it to run it with no internet connection.
+`offline/contentful-demo-offline.html` is the same demo with both videos (the Corvara banner and Outfitted for freedom) built into the file (about 24 MB). Double-click it to run it with no internet connection.
