@@ -474,8 +474,12 @@
   .panel-email{display:none;flex:1;min-height:0;flex-direction:column}
   .lp.email-mode .panel-entry,.lp.email-mode .panel-hero{display:none!important}
   .lp.email-mode .panel-email{display:flex;animation:fadeIn .35s ease-out}
+  .panel-pos{display:none;flex:1;min-height:0;flex-direction:column}
+  .lp.pos-mode .panel-entry,.lp.pos-mode .panel-hero{display:none!important}
+  .lp.pos-mode .panel-pos{display:flex;animation:fadeIn .35s ease-out}
+  .pos-thumb{width:70px;height:70px;background:var(--vframe) 30% center/cover;border-radius:2px}
   /* Point of Sale: Retail Cloud on a tablet */
-  .pos-view{flex:1;min-height:0;align-items:center;justify-content:center;position:relative;background:#f4f8fb;animation:fadeIn .35s ease-out;overflow:hidden}
+  .pos-view{flex:1;min-height:0;align-items:center;justify-content:center;position:relative;background:#fff;animation:fadeIn .35s ease-out;overflow:hidden}
   .pos-bg{position:absolute;left:50%;top:50%;width:min(860px,86%);height:62%;transform:translate(-50%,-50%);border-radius:24px;background:linear-gradient(180deg,#bfe3f5,#e6f4fb);overflow:hidden}
   .pos-bg svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
   .tablet{position:relative;height:calc(100vh - 110px);max-height:900px;aspect-ratio:690/910;background:#fff;border-radius:44px;padding:22px;
@@ -580,6 +584,7 @@
   .pp-sub{display:none;position:absolute;left:calc(100% + 8px);top:-4px;min-width:178px;padding:4px;background:#fff;border-radius:6px;
           box-shadow:0 0 0 1px rgba(17,27,43,.08),0 6px 16px rgba(17,27,43,.16);animation:ddIn .16s ease-out}
   .pp-row:hover .pp-sub,.pp-row.open .pp-sub{display:block}
+  .pp-sub:before{content:"";position:absolute;left:-16px;top:0;bottom:0;width:16px}
   .pp-sub .dd-item{justify-content:flex-start}
   .pp-sub .dd-item:hover{background:#f7f9fa}
   .pp-sub .dd-item.sel{background:#edf0f3}
@@ -858,6 +863,23 @@
     </div>
     <!-- Left panel when editing the hero banner ("Adventure Awaits") -->
 
+
+    <div class="panel-pos">
+      <div class="lp-fields">
+        <div class="field">
+          <div class="flabel">Internal name</div>
+          <div class="input">Store App Home</div>
+          <div class="meta"><span>14 characters</span><span>Maximum 256 characters</span></div>
+        </div>
+        <div class="field">
+          <div class="flabel">Background image</div>
+          <div class="rc">
+            <div class="rc-head"><span class="emoji">🖼️</span>Asset<span class="spacer"></span><span class="badge pub">Published</span><svg class="i"><use href="#dots"/></svg></div>
+            <div class="rc-body media"><span>Adventure Awaits hero still</span><span class="pos-thumb" role="img" aria-label="Lacing up hiking boots"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="panel-email">
       <div class="lp-fields">
         <div class="field">
@@ -1080,7 +1102,6 @@
       </div>
     </div>
     <div class="pos-view">
-      <div class="pos-bg"><svg viewBox="0 0 860 200" preserveAspectRatio="none"><path d="M0 120 L120 60 L210 110 L330 30 L450 100 L560 50 L690 115 L790 70 L860 95 L860 200 L0 200Z" fill="#9fd1ea"/><path d="M0 160 L140 115 L260 150 L390 105 L520 150 L660 112 L860 150 L860 200 L0 200Z" fill="#7fc0df"/></svg></div>
       <div class="tablet">
         <div class="pos-h"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><div class="who">Store Associate<br>Jordan Lee</div><img alt="Northern Trail Outfitters" data-copy-src=".slogo img">
           <div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 21c1-5 4.6-7.5 9-7.5s8 2.5 9 7.5Z"/></svg><svg viewBox="0 0 24 24" style="fill:none;stroke:#666;stroke-width:1.8"><path d="M3 4h2l2.5 11h10L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></div></div>
@@ -1178,6 +1199,7 @@ document.querySelectorAll('.nav-item[data-i]').forEach(b => {
 
 
 // ---------- Preview platforms (Web / Mobile / App / Email / Point of Sale) ----------
+document.querySelector('[data-pp]').addEventListener('mouseenter', e => e.currentTarget.classList.add('open'));
 document.querySelectorAll('[data-copy-src]').forEach(img => { const src = document.querySelector(img.dataset.copySrc); if (src) img.src = src.src; });
 function setPlatform(p) {
   const lp = document.querySelector('.lp'), right = document.querySelector('.lp-right');
@@ -1188,7 +1210,8 @@ function setPlatform(p) {
   right.classList.toggle('email', p === 'email');
   right.classList.toggle('pos', p === 'pos');
   lp.classList.toggle('email-mode', p === 'email');
-  document.querySelector('.lp-lhead h2').textContent = p === 'email' ? 'My Newsletter' : 'Northern Trail Outfitters home';
+  lp.classList.toggle('pos-mode', p === 'pos');
+  document.querySelector('.lp-lhead h2').textContent = p === 'email' ? 'My Newsletter' : p === 'pos' ? 'Store App Home' : 'Northern Trail Outfitters home';
   if (!document.querySelector('.lp.full')) document.querySelectorAll('.seg3 button').forEach(b => b.classList.toggle('on', b.dataset.device === (phone ? 'mobile' : 'desktop')));
   document.querySelectorAll('[data-platform]').forEach(b => b.classList.toggle('sel', b.dataset.platform === p));
   if (p !== 'email') { const ev = document.querySelector('.email-view'); ev.classList.remove('m'); document.querySelectorAll('[data-evtab]').forEach(b => b.classList.toggle('on', b.dataset.evtab === 'd')); }
