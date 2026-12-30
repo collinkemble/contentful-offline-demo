@@ -45,8 +45,18 @@ Use → to advance through the demo in order and ← to step back. You can mix c
 10. AI star menu on Heading
 11. Translate ("Translating..." then "L'aventure vous attend")
 12. Back to English
-13. Mobile preview
-14. X closes Live Preview and returns to the entry
+13. "..." menu next to Publish
+14. Preview platforms (Web Preview, Mobile Preview, App Preview, Email Preview, Point of Sale Preview)
+15. Mobile Preview (the site shrinks to a phone-width preview)
+16. "..." menu
+17. Preview platforms
+18. App Preview (the mobile site inside an iPhone frame)
+19. "..." menu
+20. Preview platforms
+21. Email Preview (the sidebar switches to the "My Newsletter" email entry; the preview shows the NTO win-back email with Desktop/Mobile tabs)
+22. "..." menu
+23. Preview platforms
+24. Point of Sale Preview (NTO store app on a tablet, Retail Cloud style)
 
 The third toolbar button (Responsive) in Live Preview goes back to the full-screen site preview.
 
