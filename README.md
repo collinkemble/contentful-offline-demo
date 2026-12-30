@@ -12,7 +12,7 @@ Double-click `index.html`. You don't need a server, internet connection or login
 | 1 | Content > All entries | `reference/01-all-entries.png` |
 | 2 | Entry editor: Northern Trail Outfitters home (opens from row 2 on page 1; the back arrow returns) | `reference/02-nto-home-entry.png` |
 | 3 | Live Preview (opens from "Open Live Preview" on page 2; X closes it). Outlined elements show a solid outline and a fading "Edit" tag on hover | `reference/03-live-preview.png`, `reference/03-live-preview-hover.png` |
-| 4 | Live Preview, "Adventure Awaits" banner sidebar (opens from the Edit tag on the hero headline; the back arrow returns to the entry fields) | `reference/04-hero-sidebar-1..3.png` |
+| 4 | Live Preview, "Corvara Launch Banner" sidebar (opens from the Edit tag on the hero headline; the back arrow returns to the entry fields) | `reference/04-hero-sidebar-1..3.png` |
 | 5 | Video > Add content menu > "Add existing content" opens the Add existing entry window (Esc, X or clicking outside closes it) | `reference/05-add-content-menu.png`, `reference/05-add-existing-entry.png` |
 
 ## Status
@@ -22,7 +22,7 @@ Double-click `index.html`. You don't need a server, internet connection or login
 - [x] Page 3: Live Preview with hover-to-edit outlines
 - [x] Page 4: Hero banner sidebar
 - [x] Page 5: Add content menu + Add existing entry window
-- [x] Selecting the Adventure Awaits video: fills the Video field and fades the banner photo into the hero video (streamed from its hosted link)
+- [x] Selecting the Corvara Launch video: fills the Video field and fades the banner photo into the Corvara banner video (streamed from its hosted link)
 - [x] Language menu: French (France) translates the preview site and sidebar labels
 - [x] AI star on Heading > Translate: animated "Translating..." then "Découvrez la Corvara" with the How did AI do? bar (undo reverts)
 - [x] Back to English restores the English heading (French translation is kept)
