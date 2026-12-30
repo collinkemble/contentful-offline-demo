@@ -56,4 +56,4 @@ The third toolbar button (Responsive) in Live Preview goes back to the full-scre
 The repo includes a tiny Node server with no dependencies (`server.js`, `package.json`, `Procfile`), so Heroku detects it as a Node.js app and serves `index.html` at the app's root URL. The page itself still works offline when you double-click `index.html`.
 
 ## Offline version
-`offline/contentful-demo-offline.html` is the same demo with the hero video built into the file (about 4 MB). Double-click it to run it with no internet connection.
+`offline/contentful-demo-offline.html` is the same demo with both videos (hero and Outfitted for freedom) built into the file (about 6 MB). Double-click it to run it with no internet connection.
